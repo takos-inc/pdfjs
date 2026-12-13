@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "tcs.repo/v1",
+  "id": "pdfjs",
+  "modulePath": "deploy/takoform-edge-v1",
+  "kind": "worker",
+  "surface": "service",
+  "provider": "edge",
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "pdf",
+    "viewer",
+    "documents",
+    "annotations"
+  ],
+  "suggestedName": "pdfjs",
+  "name": {
+    "ja": "PDF.js ビューアー",
+    "en": "PDF.js Viewer"
+  },
+  "description": {
+    "ja": "Mozilla 製 PDF.js によるブラウザ完結型 PDF ビューアーです。ローカルの PDF ファイルを開いて閲覧・検索・ハイライト・手描き注釈・保存ができ、日本語 UI にも対応します。",
+    "en": "A browser-based PDF viewer and annotator powered by Mozilla PDF.js for opening, searching, highlighting, annotating, and saving local PDF documents."
+  },
+  "badge": {
+    "ja": "すぐ試せる",
+    "en": "Quick start"
+  },
+  "iconUrl": "extensions/chromium/icon128.png"
+}
