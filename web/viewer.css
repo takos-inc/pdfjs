@@ -1883,6 +1883,28 @@ dialog :link {
   }
 }
 
+/* Keep navigation, zoom, and the tools menu reachable on narrow phones. */
+/*#if GENERIC*/
+@media all and (max-width: 360px) {
+  #mainContainer {
+    min-width: 0;
+  }
+
+  #toolbarContainer {
+    --toolbar-horizontal-padding: 0px;
+  }
+
+  #toolbarContainer #toolbarViewer #toolbarViewerLeft {
+    margin-inline-start: 0;
+  }
+
+  #numPages,
+  #editorModeSeparator {
+    display: none;
+  }
+}
+/*#endif*/
+
 /* Account for Nova's larger toolbar buttons. The icon preloads in viewer.html
    use these breakpoints. */
 /*#if MOZCENTRAL*/
