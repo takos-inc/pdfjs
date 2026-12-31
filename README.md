@@ -4,14 +4,16 @@ A standards-based browser PDF viewer and annotation tool built from Mozilla PDF.
 
 This repository is a Takosumi-packaged fork of [mozilla/pdf.js](https://github.com/mozilla/pdf.js) by Mozilla Foundation, licensed under the **Apache-2.0** license.
 
-## Deployment Architecture (Static-Only `WorkerVersion`)
+## Deployment Architecture (Static Assets)
 
-This package deploys PDF.js Viewer to [Takosumi](https://takosumi.com) / Takoform Edge using a **true static-only `WorkerVersion`** (`handlers = []`, `run_worker_first = false`, zero Worker code bundles, zero WfP scripts):
+The recommended Takoform Edge v2 module deploys PDF.js Viewer to [Takosumi](https://takosumi.com) with static assets and no Worker code:
 
-- Built directly from upstream source into `deploy/takoform-edge-v1/artifacts/assets/`.
-- Pinned via an immutable SHA-256 `StaticAssetBundle/1.0.0` manifest (`deploy/takoform-edge-v1/artifacts/assets-manifest.json`).
-- OpenTofu module in `deploy/takoform-edge-v1/` targeting `registry.opentofu.org/takos-inc/edge` (`~> 1.0`).
+- Built from the complete `generic-legacy` viewer output (without source maps), which includes the browser polyfills needed by supported Chromium versions.
+- Pinned by `deploy/takoform-edge-v2/artifacts/assets-manifest.json`; unchanged assets retain their v1 immutable URLs.
+- OpenTofu module in `deploy/takoform-edge-v2/` requires OpenTofu `>= 1.11.0` and `registry.opentofu.org/takos-inc/edge` `~> 2.0`.
 - Runs 100% client-side in your browser — no backend server or external storage required.
+
+The `deploy/takoform-edge-v1/` module and its `StaticAssetBundle/1.0.0` manifest remain available for existing installations. It uses a static-only `WorkerVersion` (`handlers = []`, `run_worker_first = false`).
 
 ## Upstream & License
 
